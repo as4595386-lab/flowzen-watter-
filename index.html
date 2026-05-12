@@ -1,0 +1,662 @@
+
+‎<!DOCTYPE html>
+‎<html lang="en">
+‎<head>
+‎    <meta charset="UTF-8">
+‎    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+‎    <title>Flowzen Water Bihar - Purest Natural Water from Bihar's Heart</title>
+‎    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+‎    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+‎    <style>
+‎        * {
+‎            margin: 0;
+‎            padding: 0;
+‎            box-sizing: border-box;
+‎        }
+‎
+‎        :root {
+‎            --primary-ice: #E3F2FD;
+‎            --primary-blue: #1976D2;
+‎            --primary-dark: #0D47A1;
+‎            --white: #FFFFFF;
+‎            --light-gray: #F8FAFC;
+‎            --dark-gray: #334155;
+‎            --gradient-ice: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 50%, #90CAF9 100%);
+‎            --gradient-dark: linear-gradient(135deg, #0D47A1 0%, #1976D2 50%, #42A5F5 100%);
+‎        }
+‎
+‎        body {
+‎            font-family: 'Inter', sans-serif;
+‎            line-height: 1.6;
+‎            color: var(--dark-gray);
+‎            overflow-x: hidden;
+‎        }
+‎
+‎        /* Header */
+‎        header {
+‎            position: fixed;
+‎            top: 0;
+‎            width: 100%;
+‎            background: rgba(255, 255, 255, 0.95);
+‎            backdrop-filter: blur(20px);
+‎            z-index: 1000;
+‎            transition: all 0.3s ease;
+‎        }
+‎
+‎        nav {
+‎            max-width: 1400px;
+‎            margin: 0 auto;
+‎            padding: 1rem 2rem;
+‎            display: flex;
+‎            justify-content: space-between;
+‎            align-items: center;
+‎        }
+‎
+‎        .logo {
+‎            font-family: 'Playfair Display', serif;
+‎            font-size: 2rem;
+‎            font-weight: 700;
+‎            background: var(--gradient-dark);
+‎            -webkit-background-clip: text;
+‎            -webkit-text-fill-color: transparent;
+‎            background-clip: text;
+‎        }
+‎
+‎        .nav-links {
+‎            display: flex;
+‎            list-style: none;
+‎            gap: 2rem;
+‎        }
+‎
+‎        .nav-links a {
+‎            text-decoration: none;
+‎            color: var(--dark-gray);
+‎            font-weight: 500;
+‎            transition: color 0.3s ease;
+‎            position: relative;
+‎        }
+‎
+‎        .nav-links a:hover {
+‎            color: var(--primary-dark);
+‎        }
+‎
+‎        .nav-links a::after {
+‎            content: '';
+‎            position: absolute;
+‎            bottom: -5px;
+‎            left: 0;
+‎            width: 0;
+‎            height: 2px;
+‎            background: var(--gradient-dark);
+‎            transition: width 0.3s ease;
+‎        }
+‎
+‎        .nav-links a:hover::after {
+‎            width: 100%;
+‎        }
+‎
+‎        .hamburger {
+‎            display: none;
+‎            flex-direction: column;
+‎            cursor: pointer;
+‎            gap: 4px;
+‎        }
+‎
+‎        .hamburger span {
+‎            width: 25px;
+‎            height: 3px;
+‎            background: var(--primary-dark);
+‎            transition: 0.3s;
+‎        }
+‎
+‎        /* Hero Section */
+‎        .hero {
+‎            height: 100vh;
+‎            background: var(--gradient-ice);
+‎            position: relative;
+‎            overflow: hidden;
+‎            display: flex;
+‎            align-items: center;
+‎            justify-content: center;
+‎            text-align: center;
+‎            color: var(--primary-dark);
+‎        }
+‎
+‎        .hero::before {
+‎            content: '';
+‎            position: absolute;
+‎            top: 0;
+‎            left: 0;
+‎            right: 0;
+‎            bottom: 0;
+‎            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23BBDEFB"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)" opacity="0.3"/><circle cx="800" cy="300" r="80" fill="url(%23a)" opacity="0.4"/><circle cx="400" cy="700" r="120" fill="url(%23a)" opacity="0.2"/></svg>');
+‎            animation: float 20s ease-in-out infinite;
+‎        }
+‎
+‎        @keyframes float {
+‎            0%, 100% { transform: translateY(0px) rotate(0deg); }
+‎            50% { transform: translateY(-20px) rotate(180deg); }
+‎        }
+‎
+‎        .hero-content {
+‎            max-width: 800px;
+‎            padding: 0 2rem;
+‎            position: relative;
+‎            z-index: 2;
+‎        }
+‎
+‎        .hero h1 {
+‎            font-family: 'Playfair Display', serif;
+‎            font-size: clamp(3rem, 8vw, 6rem);
+‎            font-weight: 700;
+‎            margin-bottom: 1.5rem;
+‎            background: var(--gradient-dark);
+‎            -webkit-background-clip: text;
+‎            -webkit-text-fill-color: transparent;
+‎            background-clip: text;
+‎        }
+‎
+‎        .hero p {
+‎            font-size: 1.5rem;
+‎            margin-bottom: 2rem;
+‎            opacity: 0.9;
+‎        }
+‎
+‎        .cta-button {
+‎            display: inline-block;
+‎            background: var(--gradient-dark);
+‎            color: white;
+‎            padding: 1rem 2.5rem;
+‎            border-radius: 50px;
+‎            text-decoration: none;
+‎            font-weight: 600;
+‎            font-size: 1.1rem;
+‎            transition: all 0.3s ease;
+‎            box-shadow: 0 10px 30px rgba(25, 118, 210, 0.3);
+‎        }
+‎
+‎        .cta-button:hover {
+‎            transform: translateY(-3px);
+‎            box-shadow: 0 20px 40px rgba(25, 118, 210, 0.4);
+‎        }
+‎
+‎        /* Sections */
+‎        section {
+‎            padding: 100px 0;
+‎            max-width: 1400px;
+‎            margin: 0 auto;
+‎            padding-left: 2rem;
+‎            padding-right: 2rem;
+‎        }
+‎
+‎        .section-title {
+‎            font-family: 'Playfair Display', serif;
+‎            font-size: 3rem;
+‎            text-align: center;
+‎            margin-bottom: 4rem;
+‎            background: var(--gradient-dark);
+‎            -webkit-background-clip: text;
+‎            -webkit-text-fill-color: transparent;
+‎            background-clip: text;
+‎        }
+‎
+‎        /* About Section */
+‎        .about {
+‎            background: var(--light-gray);
+‎        }
+‎
+‎        .about-content {
+‎            display: grid;
+‎            grid-template-columns: 1fr 1fr;
+‎            gap: 4rem;
+‎            align-items: center;
+‎        }
+‎
+‎        .about-text h3 {
+‎            font-family: 'Playfair Display', serif;
+‎            font-size: 2.5rem;
+‎            margin-bottom: 1.5rem;
+‎            color: var(--primary-dark);
+‎        }
+‎
+‎        .about-text p {
+‎            font-size: 1.2rem;
+‎            margin-bottom: 1.5rem;
+‎            opacity: 0.8;
+‎        }
+‎
+‎        .stats {
+‎            display: grid;
+‎            grid-template-columns: repeat(3, 1fr);
+‎            gap: 2rem;
+‎            margin-top: 3rem;
+‎        }
+‎
+‎        .stat {
+‎            text-align: center;
+‎        }
+‎
+‎        .stat-number {
+‎            font-size: 3rem;
+‎            font-weight: 700;
+‎            background: var(--gradient-dark);
+‎            -webkit-background-clip: text;
+‎            -webkit-text-fill-color: transparent;
+‎            background-clip: text;
+‎        }
+‎
+‎        /* Products */
+‎        .products {
+‎            background: var(--white);
+‎        }
+‎
+‎        .products-grid {
+‎            display: grid;
+‎            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+‎            gap: 2rem;
+‎        }
+‎
+‎        .product-card {
+‎            background: var(--light-gray);
+‎            border-radius: 20px;
+‎            padding: 2rem;
+‎            text-align: center;
+‎            transition: all 0.3s ease;
+‎            position: relative;
+‎            overflow: hidden;
+‎        }
+‎
+‎        .product-card::before {
+‎            content: '';
+‎            position: absolute;
+‎            top: 0;
+‎            left: 0;
+‎            right: 0;
+‎            height: 4px;
+‎            background: var(--gradient-dark);
+‎        }
+‎
+‎        .product-card:hover {
+‎            transform: translateY(-10px);
+‎            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+‎        }
+‎
+‎        .product-icon {
+‎            font-size: 4rem;
+‎            color: var(--primary-blue);
+‎            margin-bottom: 1.5rem;
+‎        }
+‎
+‎        .product-card h3 {
+‎            font-family: 'Playfair Display', serif;
+‎            font-size: 1.8rem;
+‎            margin-bottom: 1rem;
+‎            color: var(--primary-dark);
+‎        }
+‎
+‎        /* Process */
+‎        .process {
+‎            background: var(--gradient-ice);
+‎        }
+‎
+‎        .process-steps {
+‎            display: grid;
+‎            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+‎            gap: 2rem;
+‎        }
+‎
+‎        .step {
+‎            text-align: center;
+‎            padding: 2rem;
+‎        }
+‎
+‎        .step-number {
+‎            width: 60px;
+‎            height: 60px;
+‎            background: var(--gradient-dark);
+‎            color: white;
+‎            border-radius: 50%;
+‎            display: flex;
+‎            align-items: center;
+‎            justify-content: center;
+‎            font-size: 1.5rem;
+‎            font-weight: 700;
+‎            margin: 0 auto 1.5rem;
+‎        }
+‎
+‎        /* Contact */
+‎        .contact {
+‎            background: var(--dark-gray);
+‎            color: white;
+‎        }
+‎
+‎        .contact-content {
+‎            display: grid;
+‎            grid-template-columns: 1fr 1fr;
+‎            gap: 4rem;
+‎        }
+‎
+‎        .contact-info h3 {
+‎            font-family: 'Playfair Display', serif;
+‎            font-size: 2rem;
+‎            margin-bottom: 2rem;
+‎        }
+‎
+‎        .contact-item {
+‎            display: flex;
+‎            align-items: center;
+‎            gap: 1rem;
+‎            margin-bottom: 1.5rem;
+‎            opacity: 0.9;
+‎        }
+‎
+‎        .contact-form {
+‎            background: rgba(255,255,255,0.1);
+‎            padding: 2.5rem;
+‎            border-radius: 20px;
+‎            backdrop-filter: blur(10px);
+‎        }
+‎
+‎        .form-group {
+‎            margin-bottom: 1.5rem;
+‎        }
+‎
+‎        .form-group input,
+‎        .form-group textarea {
+‎            width: 100%;
+‎            padding: 1rem;
+‎            border: none;
+‎            border-radius: 10px;
+‎            background: rgba(255,255,255,0.9);
+‎            font-family: inherit;
+‎        }
+‎
+‎        .form-group textarea {
+‎            height: 120px;
+‎            resize: vertical;
+‎        }
+‎
+‎        /* Footer */
+‎        footer {
+‎            background: var(--primary-dark);
+‎            color: white;
+‎            text-align: center;
+‎            padding: 3rem 2rem;
+‎        }
+‎
+‎        /* Responsive */
+‎        @media (max-width: 768px) {
+‎            .hamburger {
+‎                display: flex;
+‎            }
+‎
+‎            .nav-links {
+‎                display: none;
+‎            }
+‎
+‎            .about-content,
+‎            .contact-content {
+‎                grid-template-columns: 1fr;
+‎                gap: 2rem;
+‎            }
+‎
+‎            .stats {
+‎                grid-template-columns: 1fr;
+‎                text-align: center;
+‎            }
+‎
+‎            section {
+‎                padding: 60px 0;
+‎                padding-left: 1rem;
+‎                padding-right: 1rem;
+‎            }
+‎
+‎            .section-title {
+‎                font-size: 2rem;
+‎            }
+‎        }
+‎
+‎        /* Scroll animations */
+‎        .fade-in {
+‎            opacity: 0;
+‎            transform: translateY(30px);
+‎            transition: all 0.6s ease;
+‎        }
+‎
+‎        .fade-in.visible {
+‎            opacity: 1;
+‎            transform: translateY(0);
+‎        }
+‎
+‎        /* Custom scrollbar */
+‎        ::-webkit-scrollbar {
+‎            width: 8px;
+‎        }
+‎
+‎        ::-webkit-scrollbar-track {
+‎            background: var(--light-gray);
+‎        }
+‎
+‎        ::-webkit-scrollbar-thumb {
+‎            background: var(--primary-blue);
+‎            border-radius: 4px;
+‎        }
+‎    </style>
+‎</head>
+‎<body>
+‎    <!-- Header -->
+‎    <header>
+‎        <nav>
+‎            <div class="logo">Frozen Water</div>
+‎            <ul class="nav-links">
+‎                <li><a href="#home">Home</a></li>
+‎                <li><a href="#about">About</a></li>
+‎                <li><a href="#products">Products</a></li>
+‎                <li><a href="#process">Process</a></li>
+‎                <li><a href="#contact">Contact</a></li>
+‎            </ul>
+‎            <div class="hamburger">
+‎                <span></span>
+‎                <span></span>
+‎                <span></span>
+‎            </div>
+‎        </nav>
+‎    </header>
+‎
+‎    <!-- Hero Section -->
+‎    <section id="home" class="hero">
+‎        <div class="hero-content fade-in">
+‎            <h1>Bihar's Purest<br>Natural Water</h1>
+‎            <p>Frozen Water Bihar - First brand of pristine, naturally filtered water from the heart of Bihar. Experience purity like never before.</p>
+‎            <a href="#products" class="cta-button">Discover Our Water</a>
+‎        </div>
+‎    </section>
+‎
+‎    <!-- About Section -->
+‎    <section id="about" class="about">
+‎        <h2 class="section-title fade-in">Our Story</h2>
+‎        <div class="about-content">
+‎            <div class="about-text fade-in">
+‎                <h3>Purity from Bihar's Heart</h3>
+‎                <p>Frozen Water is Bihar's first premium natural water brand, sourced from ancient aquifers deep beneath our sacred lands. Every drop passes through natural mineral filters for 100+ years before reaching your glass.</p>
+‎                <p>Our commitment to sustainability ensures we preserve Bihar's natural treasures for generations to come.</p>
+‎                <div class="stats">
+‎                    <div class="stat">
+‎                        <div class="stat-number">500+</div>
+‎                        <div>Feet Deep Source</div>
+‎                    </div>
+‎                    <div class="stat">
+‎                        <div class="stat-number">0</div>
+‎                        <div>Added Minerals</div>
+‎                    </div>
+‎                    <div class="stat">
+‎                        <div class="stat-number">100%</div>
+‎                        <div>Natural</div>
+‎                    </div>
+‎                </div>
+‎            </div>
+‎            <div class="fade-in" style="text-align: center;">
+‎                <i class="fas fa-tint product-icon" style="font-size: 8rem; color: var(--primary-ice);"></i>
+‎            </div>
+‎        </div>
+‎    </section>
+‎
+‎    <!-- Products Section -->
+‎    <section id="products" class="products">
+‎        <h2 class="section-title fade-in">Our Products</h2>
+‎        <div class="products-grid">
+‎            <div class="product-card fade-in">
+‎                <div class="product-icon">
+‎                    <i class="fas fa-droplet"></i>
+‎                </div>
+‎                <h3>Still Water</h3>
+‎                <p>Perfectly balanced, naturally filtered still water. Crisp, clean, and refreshing.</p>
+‎                <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); margin-top: 1rem;">₹20 / 1L</div>
+‎            </div>
+‎            <div class="product-card fade-in">
+‎                <div class="product-icon">
+‎                    <i class="fas fa-spa"></i>
+‎                </div>
+‎                <h3>Sparkling Water</h3>
+‎                <p>Naturally effervescent with fine bubbles. Premium taste from natural sources.</p>
+‎                <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); margin-top: 1rem;">₹20 / 1L</div>
+‎            </div>
+‎            <div class="product-card fade-in">
+‎                <div class="product-icon''>
+‎img src=''img .20265030"jpg" amb="flowzen watter bottle"
+‎                    <i class="fas fa-gem"></i>
+‎                </div>
+‎                <h3>Premium Glass</h3>
+‎                <p>Luxury water in elegant glass bottles. Perfect for fine dining and gifting.</p>
+‎                <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); margin-top: 1rem;">₹30 / 750ml</div>
+‎            </div>
+‎        </div>
+‎    </section>
+‎
+‎    <!-- Process Section -->
+‎    <section id="process" class="process">
+‎        <h2 class="section-title fade-in" style="color: var(--primary-dark);">Our Pure Process</h2>
+‎        <div class="process-steps">
+‎            <div class="step fade-in">
+‎                <div class="step-number">1</div>
+‎                <h3>Deep Source</h3>
+‎                <p>500+ feet underground aquifers</p>
+‎            </div>
+‎            <div class="step fade-in">
+‎                <div class="step-number">2</div>
+‎                <h3>Natural Filtration</h3>
+‎                <p>100+ years through mineral layers</p>
+‎            </div>
+‎            <div class="step fade-in">
+‎                <div class="step-number">3</div>
+‎                <h3>UV Purification</h3>
+‎                <p>Gentle UV treatment only</p>
+‎            </div>
+‎            <div class="step fade-in">
+‎                <div class="step-number">4</div>
+‎                <h3>Premium Bottling</h3>
+‎                <p>State-of-the-art bottling</p>
+‎            </div>
+‎        </div>
+‎    </section>
+‎
+‎    <!-- Contact Section -->
+‎    <section id="contact" class="contact">
+‎        <h2 class="section-title fade-in" style="color: white;">Get in Touch</h2>
+‎        <div class="contact-content">
+‎            <div class="fade-in">
+‎                <h3>Frozen Water Bihar</h3>
+‎                <div class="contact-item">
+‎                    <i class="fas fa-map-marker-alt" style="font-size: 1.2rem;"></i>
+‎                    <span>Patna, Bihar, India</span>
+‎                </div>
+‎                <div class="contact-item">
+‎                    <i class="fas fa-phone" style="font-size: 1.2rem;"></i>
+‎                    <span>+9304679977</span>
+‎                </div>
+‎                <div class="contact-item">
+‎                    <i class="fas fa-envelope" style="font-size: 1.2rem;"></i>
+‎                    <span>hello@frozenwaterbihar.com</span>
+‎                </div>
+‎            </div>
+‎            <form class="contact-form fade-in">
+‎                <div class="form-group">
+‎                    <input type="text" placeholder="Your Name" required>
+‎                </div>
+‎                <div class="form-group">
+‎                    <input type="email" placeholder="Your Email" required>
+‎                </div>
+‎                <div class="form-group">
+‎                    <textarea placeholder="Your Message" required></textarea>
+‎                </div>
+‎                <button type="submit" class="cta-button" style="width: 100%; margin-top: 1rem;">Send Message</button>
+‎            </form>
+‎        </div>
+‎    </section>
+‎
+‎    <!-- Footer -->
+‎    <footer>
+‎        <p>&copy; 2024 Frozen Water Bihar. Bihar's First Premium Natural Water. All rights reserved.</p>
+‎    </footer>
+‎
+‎    <script>
+‎        // Smooth scrolling
+‎        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+‎            anchor.addEventListener('click', function (e) {
+‎                e.preventDefault();
+‎                document.querySelector(this.getAttribute('href')).scrollIntoView({
+‎                    behavior: 'smooth'
+‎                });
+‎            });
+‎        });
+‎
+‎        // Navbar scroll effect
+‎        window.addEventListener('scroll', () => {
+‎            const header = document.querySelector('header');
+‎            if (window.scrollY > 100) {
+‎                header.style.background = 'rgba(255, 255, 255, 0.98)';
+‎                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+‎            } else {
+‎                header.style.background = 'rgba(255, 255, 255, 0.95)';
+‎                header.style.boxShadow = 'none';
+‎            }
+‎        });
+‎
+‎        // Fade in animations
+‎        const observerOptions = {
+‎            threshold: 0.1,
+‎            rootMargin: '0px 0px -50px 0px'
+‎        };
+‎
+‎        const observer = new IntersectionObserver((entries) => {
+‎            entries.forEach(entry => {
+‎                if (entry.isIntersecting) {
+‎                    entry.target.classList.add('visible');
+‎                }
+‎            });
+‎        }, observerOptions);
+‎
+‎        document.querySelectorAll('.fade-in').forEach(el => {
+‎            observer.observe(el);
+‎        });
+‎
+‎        // Form submission
+‎        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+‎            e.preventDefault();
+‎            alert('Thank you for your message! We will get back to you soon.');
+‎            this.reset();
+‎        });
+‎
+‎        // Header shrink on scroll for mobile
+‎        window.addEventListener('scroll', () => {
+‎            const nav = document.querySelector('nav');
+‎            if (window.scrollY > 100) {
+‎                nav.style.padding = '0.5rem 2rem';
+‎            } else {
+‎                nav.style.padding = '1rem 2rem';
+‎            }
+‎        });
+‎    </script>
+‎</body>
+‎</html>
+‎
